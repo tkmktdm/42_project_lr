@@ -49,6 +49,8 @@ grademe
 
 ### 問題文の言語
 
+- 42Tokyo の人の話（2026-11-28 に聞いた）: **Level 2、3 あたりからは日本語がなかったかも**。
+  Level 1 は日本語があるかもしれないが、2 以降は英語のつもりで準備する
 - 本科の Exam Rank 02 で **日本語の問題文が用意されているという情報は見つからなかった**。
   英語で出る前提で準備するのが安全（examshell の練習ツールには英語・フランス語の切り替えしかない）
 - 試験ガイドが英語だったという 42Tokyo の体験記はある
@@ -56,6 +58,7 @@ grademe
   （fizzbuzz の倍数が 4 と 7 になっているなど）。日本語の問題文がある根拠にはならない
 - 不安なら 42Tokyo の Slack やスタッフに「Rank 02 の問題文に日本語版はあるか」を聞いてみるとよい
 - **英語を読まずに解くための暗記表は [cheatsheet_ja.md](cheatsheet_ja.md)**（まずはこれ）
+- subject の英語を読めるようにするための文の型と単語は [english_patterns.md](english_patterns.md)
 - 全問題の例外条件の英文と日本語訳は [exceptions_en_ja.md](exceptions_en_ja.md) にまとめてある
 
 #### subject でよく出る英語
@@ -103,9 +106,9 @@ grademe
 | 1 | first_word, fizzbuzz, ft_putstr, ft_strcpy, ft_strlen, ft_swap, repeat_alpha, rev_print, rot_13, rotone, search_and_replace, ulstr |
 | 2 | alpha_mirror, camel_to_snake, do_op, ft_atoi, ft_strcmp, ft_strcspn, ft_strdup, ft_strpbrk, ft_strrev, ft_strspn, inter, is_power_of_2, last_word, max, print_bits, reverse_bits, snake_to_camel, swap_bits, union, wdmatch |
 | 3 | add_prime_sum, epur_str, expand_str, ft_atoi_base, ft_list_size, ft_range, ft_rrange, hidenp, lcm, paramsum, pgcd, print_hex, rstr_capitalizer, str_capitalizer, tab_mult |
-| 4 | flood_fill, fprime, ft_itoa, ft_list_foreach, ft_list_remove_if, ft_split, rev_wrd, rostring, sort_int_tab, sort_list |
+| 4 | flood_fill, fprime, ft_itoa, ft_list_foreach, ft_list_remove_if, ft_split, rev_wstr, rostring, sort_int_tab, sort_list |
 
-解答: [level1.md](level1.md) / [level2.md](level2.md) / [level3.md](level3.md) / [level4.md](level4.md)
+解答（問題ごとに1ファイル）: [level1/](level1/README.md) / [level2/](level2/README.md) / [level3/](level3/README.md) / [level4/](level4/README.md)
 
 ## 共通の注意（ここで落ちる人が多い）
 

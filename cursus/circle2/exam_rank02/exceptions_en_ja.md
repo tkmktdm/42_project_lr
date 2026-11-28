@@ -226,7 +226,7 @@
   → **改行も区切り文字**（first_word などとの違い）
 - `returns them as a NULL-terminated array of strings` → 最後の要素は NULL
 
-**rev_wrd**
+**rev_wstr**
 - `If the number of parameters is different from 1, the program will display '\n'.`
 - `there won't be any "additional" spaces` → 余分な空白は来ない（単語の間はいつもスペース1個）
 

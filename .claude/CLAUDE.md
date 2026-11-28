@@ -48,6 +48,7 @@ root/
 | **ビルド方式は自動判定**             | `Makefile` が存在する → `make`、存在しない → `cc` 直接。スクリプトが自動で切り替える |
 | **テストはシェルスクリプト1本**      | `tests/test_<課題名>.sh` に全関数・全 exercise のテストを集約する                          |
 | **日本語で回答**                     | ユーザーへの説明・レポートはすべて日本語                                                     |
+| **Python は mypy --strict**          | Python Module 01 以降（`cursus/circle2/pythonModule01`〜）は `flake8` と `mypy --strict` で確認する |
 
 ---
 

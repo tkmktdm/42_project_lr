@@ -127,3 +127,39 @@ char	*ft_strpbrk(const char *s1, const char *s2)
 main をコメントアウトして提出。採点用 main とつないでも通り、全7ケースで本物と一致。
 
 ## 3. ft_strdup（Level 2）
+
+（ft_strdup は提出ファイルあり・未添削）
+
+## 4. lcm（Level 3）
+### 1回目: ❌ FAIL（ギブアップ → 解説）
+
+- コンパイルエラー: `c` に代入しているが使っていない（`-Werror` で止まる）。`return 0;` のままなので常に 0
+- `h = 大きいほう` は HCF ではない。HCF は**最大公約数**（両方を割り切れる一番大きい数）
+
+### 訳の添削
+| 英語 | 自分の訳 | 正しい訳 |
+|------|----------|----------|
+| takes two unsigned int ... returns the computed LCM | ○ | 2つの unsigned int を受け取り、LCM を計算して返す |
+| the smallest positive integer divisible by both integers | 小さい？の間の数 | **両方で割り切れる一番小さい正の整数**（divisible = 割り切れる） |
+| calculate every multiple of each integer until you have a common multiple | 掛け算をして | それぞれの倍数を、共通の倍数が見つかるまで計算する（方法1） |
+| use the HCF ... LCM(x, y) = \|x * y\| / HCF(x, y) | HCF を使う | 最大公約数を使って計算する（方法2） |
+| \| x * y \| means "Absolute value of ..." | x*y は絶対値になる | \|x*y\| は「x*y の絶対値」という意味（unsigned なので気にしなくてよい） |
+| If at least one integer is null, LCM is equal to 0 | NULL なら 0 | **少なくとも一方が 0 なら** 0（null = 0） |
+
+### 解答（方法1：大きいほうから1ずつ増やして、両方で割り切れる数を探す）
+```c
+unsigned int	lcm(unsigned int a, unsigned int b)
+{
+	unsigned int	n;
+
+	if (a == 0 || b == 0)
+		return (0);
+	n = a;
+	if (b > a)
+		n = b;
+	while (n % a != 0 || n % b != 0)
+		n++;
+	return (n);
+}
+```
+「大きいほうから始める」発想は自分のコードにもあった（`h`）。そこから「割り切れるまで増やす」を足せば完成だった。
