@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-def ft_garden_data() -> None:
+def ft_garden_intro() -> None:
     name = "Rose"
     height = 25
     age = 30
@@ -12,4 +12,4 @@ def ft_garden_data() -> None:
 
 
 if __name__ == "__main__":
-    ft_garden_data()
+    ft_garden_intro()

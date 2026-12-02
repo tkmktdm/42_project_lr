@@ -25,7 +25,7 @@
 #   Tree(name, height, age, trunk_diameter)  ex5 以降
 #   Vegetable(name, height, age, harvest_season)  栄養価は 0 から始まる
 #   Seed(name, height, age, color)           ex6
-#   grow() / age() は引数なしで呼べる（デフォルト引数は OK）
+#   grow(amount) は伸びる量を渡して呼ぶ / age() は引数なしで呼べる
 #
 # 【自分でカスタマイズできる箇所】
 #   - 各 test_exN() 内の「カスタマイズここから/ここまで」ブロック
@@ -413,7 +413,7 @@ test_ex3() {
     run_py "Plant(名前, 高さ, 年齢) で生成して show()" \
         'p = make(m.Plant, "Rose", 25.0, 30)[0]; s = out(p.show); assert s.strip() == "Rose: 25.0cm, 30 days old", s'
     run_py "生成直後に grow() / age() できる" \
-        'p = make(m.Plant, "Rose", 25.0, 30)[0]; before = out(p.show); out(p.grow); out(p.age); after = out(p.show); assert before != after, after'
+        'p = make(m.Plant, "Rose", 25.0, 30)[0]; before = out(p.show); out(p.grow, 0.8); out(p.age); after = out(p.show); assert before != after, after'
     run_py "5 種類以上の植物を表示" \
         'n = len(plant_lines(script())); assert n >= 5, f"{n} 件しかない"'
     compare_example <<'EOF'
@@ -471,7 +471,7 @@ test_ex5() {
     run_py "Tree: 幹の直径と produce_shade()" \
         't = make(m.Tree, "Oak", 200.0, 365, 5.0)[0]; s = out(t.show); assert "Oak: 200.0cm, 365 days old" in s and "5.0" in s, s; assert out(t.produce_shade).strip(), "produce_shade() が何も表示しない"'
     run_py "Vegetable: 栄養価が 0 から grow()/age() で増える" \
-        'v = make(m.Vegetable, "Tomato", 5.0, 10, "April")[0]; s = out(v.show); assert "April" in s, s; before = number("Nutritional value", s); assert before == 0, s; out(v.grow); out(v.age); after = number("Nutritional value", out(v.show)); assert after > before, (before, after)'
+        'v = make(m.Vegetable, "Tomato", 5.0, 10, "April")[0]; s = out(v.show); assert "April" in s, s; before = number("Nutritional value", s); assert before == 0, s; out(v.grow, 0.8); out(v.age); after = number("Nutritional value", out(v.show)); assert after > before, (before, after)'
     compare_example <<'EOF'
 === Garden Plant Types ===
 === Flower
@@ -513,7 +513,7 @@ test_ex6() {
         'assert issubclass(m.Seed, m.Flower); s = make(m.Seed, "Sunflower", 80.0, 45, "yellow")[0]; assert number("Seeds", out(s.show)) == 0; out(s.bloom); assert number("Seeds", out(s.show)) > 0'
     run_py "Plant の中に統計用の入れ子クラスがある" 'assert nested_class("Plant")'
     run_py "クラス外の統計関数が grow/age の回数を反映" \
-        'fs = module_funcs(); assert fs, "クラス外に引数1つの関数がない"; p = make(m.Plant, "Rose", 15.0, 10)[0]; out(p.grow); out(p.grow); out(p.age); s = out(fs[0], p); assert re.search(r"\b2\b", s) and re.search(r"\b1\b", s), s'
+        'fs = module_funcs(); assert fs, "クラス外に引数1つの関数がない"; p = make(m.Plant, "Rose", 15.0, 10)[0]; out(p.grow, 0.8); out(p.grow, 0.8); out(p.age); s = out(fs[0], p); assert re.search(r"\b2\b", s) and re.search(r"\b1\b", s), s'
     run_py "Tree は produce_shade() の回数も数える" \
         'f = module_funcs()[0]; t = make(m.Tree, "Oak", 200.0, 365, 5.0)[0]; before = out(f, t); out(t.produce_shade); out(t.produce_shade); after = out(f, t); assert before != after and re.search(r"\b2\b", after), after'
     compare_example <<'EOF'
