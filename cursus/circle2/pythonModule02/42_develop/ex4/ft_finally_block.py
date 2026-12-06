@@ -30,8 +30,11 @@ def test_watering_system(plants: list[str]) -> None:
 
 if __name__ == "__main__":
     print("=== Garden Watering System ===")
+    print()
     print("Testing valid plants...")
     test_watering_system(["Tomato", "Lettuce", "Carrots"])
+    print()
     print("Testing invalid plants...")
     test_watering_system(["Tomato", "lettuce", "Carrots"])
+    print()
     print("Cleanup always happens, even with errors!")
