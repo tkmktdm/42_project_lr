@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-# 穴埋め: 終わったら日本語コメントは消す
-# 使用可能: import sys, sys.argv, len(), sum(), max(), min(), print()
 import sys
 
 
@@ -13,8 +11,6 @@ def parse_scores(args: list[str]) -> list[int]:
         except ValueError:
             print(f"Invalid parameter: '{arg}'")
 
-    # A: arg を int にしてリストに追加する。数字でなければ
-    #    "Invalid parameter: 'ab'" を表示して捨てる（落ちずに次へ進む）
     return scores
 
 
@@ -27,7 +23,6 @@ def score_analytics() -> None:
             "Usage: python3 ft_score_analytics.py <score1> <score2> ..."
         )
         return
-    # B, C: 正しいスコアが1つもなければメッセージを出して終わる
     total = sum(scores)
     high = max(scores)
     low = min(scores)
@@ -38,7 +33,6 @@ def score_analytics() -> None:
     print(f"High score: {high}")
     print(f"Low score: {low}")
     print(f"Score range: {high - low}")
-    # F: 平均。1930.0 のように小数で出るのはなぜ？
 
 
 if __name__ == "__main__":

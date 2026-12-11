@@ -1,30 +1,55 @@
 #!/usr/bin/env python3
-# 穴埋め: 終わったら日本語コメントは消す
-# 使用可能: len(), print(), import random, random.*, set(), set.union(),
-#           set.intersection(), set.difference()
 import random
 
 # Many achievements, and about half of them per player, so that the
 # common / unique / missing sets are rarely empty
 ACHIEVEMENTS = [
-    "Crafting Genius", "World Savior", "Master Explorer", "Collector Supreme",
-    "Untouchable", "Boss Slayer", "Strategist", "Unstoppable",
-    "Speed Runner", "Survivor", "Treasure Hunter", "First Steps",
-    "Sharp Mind", "Hidden Path Finder", "Dragon Tamer", "Night Owl",
-    "Lucky Charm", "Iron Will", "Sky Walker", "Deep Diver",
-    "Monster Hunter", "Perfectionist", "Pacifist", "Speed Demon",
-    "Puzzle Solver", "Legend", "Team Player", "Lone Wolf",
-    "Gold Hoarder", "Potion Master", "Beast Rider", "Shadow Walker",
-    "Fire Starter", "Ice Breaker", "Storm Chaser", "Quest Master",
-    "Card Shark", "Map Maker", "Early Bird", "Completionist",
+    "Crafting Genius",
+    "World Savior",
+    "Master Explorer",
+    "Collector Supreme",
+    "Untouchable",
+    "Boss Slayer",
+    "Strategist",
+    "Unstoppable",
+    "Speed Runner",
+    "Survivor",
+    "Treasure Hunter",
+    "First Steps",
+    "Sharp Mind",
+    "Hidden Path Finder",
+    "Dragon Tamer",
+    "Night Owl",
+    "Lucky Charm",
+    "Iron Will",
+    "Sky Walker",
+    "Deep Diver",
+    "Monster Hunter",
+    "Perfectionist",
+    "Pacifist",
+    "Speed Demon",
+    "Puzzle Solver",
+    "Legend",
+    "Team Player",
+    "Lone Wolf",
+    "Gold Hoarder",
+    "Potion Master",
+    "Beast Rider",
+    "Shadow Walker",
+    "Fire Starter",
+    "Ice Breaker",
+    "Storm Chaser",
+    "Quest Master",
+    "Card Shark",
+    "Map Maker",
+    "Early Bird",
+    "Completionist",
 ]
 
 
 def gen_player_achievements() -> set[str]:
     count = random.randint(18, 21)
-    return ___A___
-    # A: ACHIEVEMENTS から count 個を重複なしでランダムに選び、set にする
-    #    ヒント: random.sample
+    return set(random.sample(ACHIEVEMENTS, count))
 
 
 def achievement_tracker() -> None:
@@ -38,10 +63,8 @@ def achievement_tracker() -> None:
     distinct: set[str] = set()
     common = set(ACHIEVEMENTS)
     for name, achievements in players:
-        distinct = ___B___
-        common = ___C___
-    # B: 誰か1人でも持っている実績（和集合）
-    # C: 全員が持っている実績（積集合）
+        distinct = achievements.union(distinct)
+        common = achievements.intersection(common)
     print(f"All distinct achievements: {distinct}")
     print(f"Common achievements: {common}")
 
@@ -50,13 +73,11 @@ def achievement_tracker() -> None:
         for other_name, other in players:
             if other_name != name:
                 others = others.union(other)
-        print(f"Only {name} has: {___D___}")
-    # D: 自分の実績から、他の全員の実績を引いたもの（差集合）
+        print(f"Only {name} has: {achievements.difference(others)}")
 
     for name, achievements in players:
-        missing = ___E___
+        missing = set(ACHIEVEMENTS).difference(achievements)
         print(f"{name} is missing: {missing}")
-    # E: 全実績のうち、自分が持っていないもの
 
 
 if __name__ == "__main__":
