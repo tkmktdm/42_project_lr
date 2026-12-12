@@ -18,9 +18,9 @@ def data_alchemist() -> None:
     print(f"Initial list of players: {players}")
     capitalized = [p.capitalize() for p in players]
     print(f"New list with all names capitalized: {capitalized}")
-    capitalized_only = [p for p in players if p[0].isupper()]
+    capitalized_only = [p for p in players if p == p.capitalize()]
     print(f"New list of capitalized names only: {capitalized_only}")
-    scores = {p.capitalize(): random.randrange(0, 1000) for p in players}
+    scores = {p: random.randrange(0, 1000) for p in capitalized}
     print(f"Score dict: {scores}")
     average = sum(scores.values()) / len(scores.values())
     print(f"Score average is {round(average, 2)}")
