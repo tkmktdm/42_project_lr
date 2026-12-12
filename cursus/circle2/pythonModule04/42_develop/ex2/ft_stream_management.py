@@ -4,6 +4,7 @@ import typing
 
 
 def print_error(message: str) -> None:
+    sys.stdout.flush()
     sys.stderr.write("[STDERR] " + message + "\n")
     sys.stderr.flush()
 
