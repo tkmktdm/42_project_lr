@@ -42,13 +42,14 @@ def save_archive(name: str, content: str) -> None:
         print("Data not saved.")
         return
     try:
-        f.write(content)
+        try:
+            f.write(content)
+        finally:
+            f.close()
     except OSError as e:
         print(f"Error writing file '{name}': {e}")
         print("Data not saved.")
         return
-    finally:
-        f.close()
     print(f"Data saved in file '{name}'.")
 
 
