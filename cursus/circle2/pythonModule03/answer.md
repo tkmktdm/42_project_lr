@@ -1,6 +1,3 @@
-[![42](https://profile.intra.42.fr/assets/42_logo-7dfc9110a5319a308863b96bda33cea995046d1731cebb735e41b16255106c12.svg)](https://profile.intra.42.fr/)
-
-
 ### はじめに
 
 評価プロセス全体を通して、礼儀正しく、丁寧で、敬意を払い、建設的な態度を保ってください
