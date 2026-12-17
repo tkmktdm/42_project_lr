@@ -27,7 +27,10 @@ def vault_security() -> None:
     result = secure_archive("ancient_fragment.txt")
     print(result)
     print("Using 'secure_archive' to write previous content to a new file:")
-    print(secure_archive("new_fragment.txt", "write", result[1]))
+    if result[0]:
+        print(secure_archive("new_fragment.txt", "write", result[1]))
+    else:
+        print("Nothing to write: previous read failed.")
 
 
 if __name__ == "__main__":

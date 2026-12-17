@@ -267,6 +267,11 @@ cursus/libft/solutions/
 8. 解説は `cursus/<課題名>/solutions/<関数名>.md` に関数ごとに保存する
 9. スクリプトに `chmod +x` を付与する
 
+### Python Module を ex ごとに進めるとき
+
+- `study-ex` スキルの手順で進める（subject → 設計 → 穴埋め → 穴以外の行の説明 → 評価者役の質問）
+- 答えや `answers_bk/` の中身は、学習者が頼むまで出さない
+
 ### テスト実行時の挙動
 
 - Makefile あり・`make` 失敗 → ビルドエラーを表示してスクリプト全体を終了

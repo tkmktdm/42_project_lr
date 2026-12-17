@@ -20,6 +20,9 @@
     "claudeCode.preferredLocation": "panel",
     "explorer.confirmDragAndDrop": false,
     "explorer.confirmDelete": false,
+    "python.analysis.diagnosticSeverityOverrides": {
+        "reportDeprecated": "none"
+    },
     "github.copilot.enable": {
         "*": false,
         "plaintext": false,
