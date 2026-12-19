@@ -23,9 +23,11 @@ def ancient_text() -> None:
     finally:
         f.close()
     print("---")
+    print()
     print(content, end="")
     if content != "" and not content.endswith("\n"):
         print()
+    print()
     print("---")
     print(f"File '{name}' closed.")
 

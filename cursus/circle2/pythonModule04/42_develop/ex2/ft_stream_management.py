@@ -24,9 +24,11 @@ def read_archive(name: str) -> str | None:
     finally:
         f.close()
     print("---")
+    print()
     print(content, end="")
     if content != "" and not content.endswith("\n"):
         print()
+    print()
     print("---")
     print(f"File '{name}' closed.")
     return content
@@ -75,9 +77,12 @@ def stream_management() -> None:
     if content is None:
         return
     new_content = transform(content)
+    print()
     print("Transform data:")
     print("---")
+    print()
     print(new_content, end="")
+    print()
     print("---")
     name = read_line("Enter new file name (or empty): ")
     if name == "":
