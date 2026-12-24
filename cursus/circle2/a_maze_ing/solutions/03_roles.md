@@ -8,10 +8,13 @@
 
 ## 担当表
 
-| | A：生成担当（mazegen） | B：アプリ担当（app） |
+MTG（キックオフ）で「A：パーフェクト + デフォルト」「B：表示全般 + アニメーション」に決定。設定の読み込みと出力ファイルは MTG で決めていないので、仮に B に置いている（要確認）。
+
+| | A：生成担当（パーフェクト + デフォルト） | B：表示担当（表示全般 + アニメーション） |
 |---|---|---|
-| 主なファイル | `mazegen/generator.py`、`mazegen/__init__.py` | `a_maze_ing.py`、`app/config.py`、`app/output.py`、`app/render.py` |
-| 中身 | DFS による生成、「42」の配置、編み込み（PERFECT=False）、3x3 チェック、BFS による最短経路 | 設定の読み込みと検証、出力ファイル書き出し、ターミナル表示、メニュー、エラー処理 |
+| 担当者 | （記入） | （記入） |
+| 主なファイル | `mazegen/generator.py`、`mazegen/__init__.py` | `a_maze_ing.py`、`app/render.py`、`app/config.py`※、`app/output.py`※ |
+| 中身 | DFS + BFS を混ぜた生成（Growing Tree）、「42」の配置、PERFECT=True、PERFECT=False の編み込み（行き止まり 0 のボーナス）、3x3 チェック、BFS による最短経路、アニメーション用の通知（下の `on_step`） | ASCII 表示、メニュー（作り直す・経路・色）、生成中のアニメーション（ボーナス）、設定の読み込みと検証※、出力ファイル書き出し※、エラー処理 |
 | 周辺 | `pyproject.toml`、`.whl` のビルド、`LICENSE.md` | `Makefile`、`.flake8`、`.gitignore`、`config.txt` |
 | README | アルゴリズムと選んだ理由、再利用の説明（使用例） | 設定ファイルの形式、Instructions |
 | テスト | 一貫性・完全迷路・3x3・同じシードで同じ結果 | 設定の異常系、出力の形式、メニューの異常入力 |
@@ -52,8 +55,15 @@ class MazeGenerator:
         seed: int | None = None,
     ) -> None: ...
 
-    def generate(self) -> None:
-        """Build a new maze. Raise ValueError on impossible parameters."""
+    def generate(
+        self,
+        on_step: Callable[[int, int], None] | None = None,
+    ) -> None:
+        """Build a new maze. Raise ValueError on impossible parameters.
+
+        on_step(x, y) is called each time a wall is opened, so that the
+        caller can redraw the maze for an animation.
+        """
 
     @property
     def grid(self) -> list[list[int]]:
@@ -69,6 +79,7 @@ class MazeGenerator:
 
 - `generate()` を呼ぶたびに迷路を作り直す。作り直し用にシードを変えるのは呼ぶ側（B）
 - パラメータがおかしいとき（ENTRY が範囲外、42 に重なる など）は `ValueError` を投げる。メッセージは B がそのまま表示する
+- アニメーションは `on_step` で行う。A は壁を開けるたびに `on_step(x, y)` を呼ぶだけで、描画は B が渡す関数の中でやる。mazegen が表示のコードを知らずに済むので、再利用の条件（独立したモジュール）を崩さない
 - 「42」が置けないサイズのときに出すメッセージは、A が `pattern_cells` を空にし、B が空かどうか見て表示する（mazegen の中で `print` しない。ライブラリが勝手に出力すると再利用しにくい）
 
 ### app 側の中身（B が作る）
