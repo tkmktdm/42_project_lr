@@ -21,28 +21,28 @@
 | fizzbuzz | △ 12/3 | | | put_nbr の `% 10 != 0` で0の桁が消える |
 | ft_putstr | ○ 12/8 | | | 提出前に main を消す（残すとリンクエラー） |
 | ft_strcpy | △ 12/8 | | | 止める条件は s2 側、ループ後に \0 を入れる |
-| ft_strlen | − | | | |
-| ft_swap | − | | | |
-| repeat_alpha | − | | | |
-| rev_print | − | | | |
-| rot_13 | − | | | |
-| rotone | − | | | |
-| search_and_replace | − | | | |
-| ulstr | − | | | |
+| ft_strlen | ○ 12/25 | | | `*str++` で数える形。main はコメントアウトで提出
+| ft_swap | △ 12/25 | | | ポインタ変数ではなく *a と *b（指す先の int）を入れ替える。tmp は int
+| repeat_alpha | △ 12/27 | | | 範囲チェックは &&（|| だと全部通る）。改行は if の外
+| rev_print | △ 12/27 | | | -Werror で未使用変数が落ちる。改行は if の外。止める条件は while (count >= 0)。<= にすると "" で止まらない |
+| rot_13 | ○ 12/27 | | | m・M を境に +13 / -13 で分ける |
+| rotone | ○ 12/27 | | | rot_13 を流用して書いた。z・Z だけ -25、ほかは +1 |
+| search_and_replace | △ 12/27 | | | 2・3番目が1文字のときだけ置き換え。判定は &&。未使用変数で -Werror に落ちた |
+| ulstr | ○ 12/27 | | | 大文字と小文字の差は10進で 32（8進だと 40、16進だと 20） |
 
 ## Level 2
 
 | 問題 | 1回目 | 2回目 | 3回目 | メモ |
 |------|-------|-------|-------|------|
-| alpha_mirror | − | | | |
-| camel_to_snake | − | | | |
+| alpha_mirror | ○ 12/27 | | | c = 'a' + ('z' - c)。d > 12 の if/else は両方同じ式なので要らない |
+| camel_to_snake | △ 12/27 | | | malloc は使わなくていい。大文字なら先に _ を write、+32 して write。文字列リテラルは書き換えると落ちる |
 | do_op | − | | | |
 | ft_atoi | − | | | |
-| ft_strcmp | − | | | |
+| ft_strcmp | △ 12/27 | | | -1/1 ではなく s1[i] - s2[i] を返す（テストは数をそのまま比べる）。リテラルで試すとコンパイラが -1/1 にするので av で試す |
 | ft_strcspn | − | | | |
 | ft_strdup | − 11/27 | | | 提出あり・未添削 |
 | ft_strpbrk | ✗ 11/27 | | | const を外すキャスト、j を 0 に戻す（examshell の問題セットにはない） |
-| ft_strrev | − | | | |
+| ft_strrev | ✗ 12/27 | | | その場で入れ替える（新しい文字列を作らない）。条件は while (i < len)。リテラルを渡すと Bus error |
 | ft_strspn | − | | | examshell の問題セットにはない |
 | inter | − | | | |
 | is_power_of_2 | − | | | |
@@ -50,7 +50,7 @@
 | max | − | | | |
 | print_bits | − | | | |
 | reverse_bits | − | | | |
-| snake_to_camel | − | | | |
+| snake_to_camel | ○ 12/27 | | | _ を見たら印（bf）を立てて飛ばし、次の文字を -32 |
 | swap_bits | − | | | |
 | union | − | | | |
 | wdmatch | − | | | |
