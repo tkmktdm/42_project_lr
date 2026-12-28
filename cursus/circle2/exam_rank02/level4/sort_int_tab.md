@@ -27,27 +27,43 @@ void	sort_int_tab(int *tab, unsigned int size);
 ```c
 void	sort_int_tab(int *tab, unsigned int size)
 {
-	unsigned int	i;
-	unsigned int	j;
-	int				tmp;
+	unsigned int i = 0;
+	int tmp;
 
-	i = 0;
-	while (i < size)
+	while (i + 1 < size)
 	{
-		j = i + 1;
-		while (j < size)
+		if (tab[i] > tab[i + 1])
 		{
-			if (tab[j] < tab[i])
-			{
-				tmp = tab[i];
-				tab[i] = tab[j];
-				tab[j] = tmp;
-			}
-			j++;
+			tmp = tab[i];
+			tab[i] = tab[i + 1];
+			tab[i + 1] = tmp;
+			i = 0;
 		}
-		i++;
+		else
+			i++;
 	}
 }
 ```
 
 `size` は unsigned なので `size - 1` を使わない書き方にする（size が 0 だと巨大な数になる）。
+
+## 解説
+
+**考え方：** 隣どうしを見て、逆なら入れ替えて最初に戻る。合っていれば進む。
+
+`{3, 1, 2}` のとき：
+
+| 今の並び | 見る2つ | すること |
+|---|---|---|
+| 3 1 2 | 3 と 1 | 逆 → 入れ替えて `i = 0` |
+| 1 3 2 | 1 と 3 | 合っている → `i++` |
+| 1 3 2 | 3 と 2 | 逆 → 入れ替えて `i = 0` |
+| 1 2 3 | 1 と 2 | 合っている → `i++` |
+| 1 2 3 | 2 と 3 | 合っている → `i++` で終わり |
+
+**なんで？**
+
+- **最初に戻るのは？** 前に来た数が、さらに前の数より小さいかもしれないから
+- **これで全部並ぶのは？** 最後まで行けるのは、隣どうしが1か所も逆でないときだけ。つまり全部小さい順
+- **`i + 1 < size` は？** `tab[i + 1]` を見るから。`i < size` だと配列の外を見てしまう
+- **`tmp` は？** 上書きで消える数を、先によけておく箱

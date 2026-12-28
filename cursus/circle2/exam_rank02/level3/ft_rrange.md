@@ -40,27 +40,38 @@ end から start までのすべての値（両端を含む）を入れた int �
 
 int	*ft_rrange(int start, int end)
 {
-	int	len;
-	int	step;
-	int	*tab;
-	int	i;
+	int i = 0;
+	int len = end - start + 1;
+	int *res;
 
-	step = -1;
-	len = end - start + 1;
 	if (start > end)
-	{
-		step = 1;
 		len = start - end + 1;
-	}
-	tab = malloc(sizeof(int) * len);
-	if (!tab)
+	res = malloc(sizeof(int) * len);
+	if (!res)
 		return (NULL);
-	i = 0;
 	while (i < len)
 	{
-		tab[i] = end + i * step;
+		res[i] = end;
+		if (end < start)
+			end++;
+		else
+			end--;
 		i++;
 	}
-	return (tab);
+	return (res);
 }
 ```
+
+## 解説
+
+**考え方：** ft_range の逆。`end` から始めて `start` に近づける。個数の数え方と malloc は同じ。
+
+`(1, 3)` のとき：
+
+| i | 入れる値 | そのあとの end |
+|---|---|---|
+| 0 | 3 | 2 |
+| 1 | 2 | 1 |
+| 2 | 1 | 終わり |
+
+**ft_range と違う所：** while の中の `start` と `end` を入れ替えただけ。

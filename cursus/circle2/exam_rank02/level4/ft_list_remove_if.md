@@ -43,14 +43,12 @@ cmp は void * を2つ受け取り、等しいときに 0 を返す。
 #include <stdlib.h>
 #include "ft_list.h"
 
-void	ft_list_remove_if(t_list **begin_list, void *data_ref,
-		int (*cmp)(void *, void *))
+void	ft_list_remove_if(t_list **begin_list, void *data_ref, int (*cmp)(void *, void *))
 {
-	t_list	*cur;
+	t_list *cur = *begin_list;
 
-	if (!begin_list || !*begin_list)
+	if (cur == NULL)
 		return ;
-	cur = *begin_list;
 	if (cmp(cur->data, data_ref) == 0)
 	{
 		*begin_list = cur->next;
@@ -67,3 +65,24 @@ void	ft_list_remove_if(t_list **begin_list, void *data_ref,
 > **`int (*cmp)(void *, void *)` と型をはっきり書けば、ヘッダの `()` と矛盾せず、どの環境でも通る**（模範解答もこの形）。
 
 ダブルポインタを再帰で渡すと、「先頭を消す場合」と「途中を消す場合」を同じように書ける。
+
+## 解説
+
+**考え方：** 今の箱を見る。同じなら消して、**同じ場所をもう一度**見る。違えば次の場所へ。
+
+`5 → 3 → 5 → NULL` から 5 を消すとき：
+
+| 今の場所にある箱 | すること | リスト |
+|---|---|---|
+| 5 | 消す → 同じ場所をもう一度 | `3 → 5` |
+| 3 | 残す → 次の場所へ | `3 → 5` |
+| 5 | 消す → 同じ場所をもう一度 | `3` |
+| NULL | 終わり | `3` |
+
+**なんで？**
+
+- **`t_list **` と * が2つなのは？** 先頭の箱を消すと、「リストの始まり」が変わる。呼んだ側の変数を書き換えるために、その変数の場所を受け取る
+- **`&cur->next` は？** 「次の箱を指している矢印」の場所。ここを書き換えると、間の箱を外せる
+- **消したあと進まないのは？** 次の箱が同じ場所に繰り上がってくるから。進むと1つ見逃す
+- **`free` の前に `*begin_list = cur->next;` なのは？** 先に free すると、次の箱がどこにあるか読めなくなるから
+- **`cmp` が 0 なら同じ？** そう。strcmp と同じで、0 が「同じ」

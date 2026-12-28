@@ -38,21 +38,21 @@ $>
 #include <stdio.h>
 #include <stdlib.h>
 
-int	main(int argc, char **argv)
+int	main(int ac, char **av)
 {
-	int	a;
-	int	b;
-	int	t;
+	int a;
+	int b;
+	int tmp;
 
-	if (argc == 3)
+	if (ac == 3)
 	{
-		a = atoi(argv[1]);
-		b = atoi(argv[2]);
-		while (b)
+		a = atoi(av[1]);
+		b = atoi(av[2]);
+		while (b != 0)
 		{
-			t = a % b;
+			tmp = a % b;
 			a = b;
-			b = t;
+			b = tmp;
 		}
 		printf("%d", a);
 	}
@@ -60,3 +60,21 @@ int	main(int argc, char **argv)
 	return (0);
 }
 ```
+
+## 解説
+
+**考え方：** 「割った余り」と入れ替え続ける。余りが 0 になったとき、残った `a` が最大公約数。
+
+`42` と `12` のとき：
+
+| a | b | 余り（a % b） |
+|---|---|---|
+| 42 | 12 | 6 |
+| 12 | 6 | 0 |
+| 6 | 0 | 終わり。答えは **6** |
+
+**なんで？**
+
+- **余りに変えてもいいのは？** 42 と 12 の両方を割れる数は、余りの 6 も必ず割れる。だから小さい数の組に替えても答えは変わらない
+- **`tmp` は？** `a = b` をすると、元の `a` が消えて余りを計算できなくなる。先に余りをよけておく
+- **`a` より `b` が大きいときは？** 1回目で自動的に入れ替わるので、そのままでよい

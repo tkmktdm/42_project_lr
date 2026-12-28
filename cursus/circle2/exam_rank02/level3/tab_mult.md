@@ -55,19 +55,9 @@ $>
 ```c
 #include <unistd.h>
 
-int	ft_atoi(char *s)
-{
-	int	n;
-
-	n = 0;
-	while (*s >= '0' && *s <= '9')
-		n = n * 10 + (*s++ - '0');
-	return (n);
-}
-
 void	put_nbr(int n)
 {
-	char	c;
+	char c;
 
 	if (n >= 10)
 		put_nbr(n / 10);
@@ -75,18 +65,33 @@ void	put_nbr(int n)
 	write(1, &c, 1);
 }
 
-int	main(int argc, char **argv)
+int	ft_atoi(const char *str)
 {
-	int	n;
-	int	i;
+	int i = 0;
+	int sign = 1;
+	int res = 0;
 
-	if (argc != 2)
+	while (str[i] == ' ' || (str[i] >= 9 && str[i] <= 13))
+		i++;
+	if (str[i] == '-' || str[i] == '+')
 	{
-		write(1, "\n", 1);
-		return (0);
+		if (str[i] == '-')
+			sign = -1;
+		i++;
 	}
-	n = ft_atoi(argv[1]);
-	i = 1;
+	while (str[i] >= '0' && str[i] <= '9')
+	{
+		res = res * 10 + (str[i] - '0');
+		i++;
+	}
+	return (res * sign);
+}
+
+void	solve(char *s)
+{
+	int n = ft_atoi(s);
+	int i = 1;
+
 	while (i <= 9)
 	{
 		put_nbr(i);
@@ -94,9 +99,36 @@ int	main(int argc, char **argv)
 		put_nbr(n);
 		write(1, " = ", 3);
 		put_nbr(i * n);
-		write(1, "\n", 1);
+		if (i < 9)
+			write(1, "\n", 1);
 		i++;
 	}
+}
+
+int	main(int ac, char **av)
+{
+	if (ac == 2)
+		solve(av[1]);
+	write(1, "\n", 1);
 	return (0);
 }
 ```
+
+## 解説
+
+**考え方：** 1 から 9 まで繰り返し、1行を5つに分けて出す。
+
+`9` の1行目：
+
+| 順 | コード | 出るもの |
+|---|---|---|
+| 1 | `put_nbr(i)` | `1` |
+| 2 | `write(1, " x ", 3)` | ` x ` |
+| 3 | `put_nbr(n)` | `9` |
+| 4 | `write(1, " = ", 3)` | ` = ` |
+| 5 | `put_nbr(i * n)` | `9` |
+
+**なんで？**
+
+- **ft_atoi を使うのは？** 引数は文字列 `"9"` なので、数字に直さないと掛け算できない
+- **`if (i < 9)` で改行を出すのは？** 最後の改行は main が出すから。毎回出すと、最後に改行が2つになる

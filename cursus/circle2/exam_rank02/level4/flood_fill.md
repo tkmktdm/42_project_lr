@@ -53,33 +53,54 @@ typedef struct s_point
 ```c
 typedef struct s_point
 {
-	int	x;
-	int	y;
+	int x;
+	int y;
 }	t_point;
 
-void	fill(char **tab, t_point size, int x, int y, char target)
+void	fill(char **tab, t_point size, int x, int y, char c)
 {
 	if (x < 0 || y < 0 || x >= size.x || y >= size.y)
 		return ;
-	if (tab[y][x] != target)
+	if (tab[y][x] != c)
 		return ;
 	tab[y][x] = 'F';
-	fill(tab, size, x + 1, y, target);
-	fill(tab, size, x - 1, y, target);
-	fill(tab, size, x, y + 1, target);
-	fill(tab, size, x, y - 1, target);
+	fill(tab, size, x + 1, y, c);
+	fill(tab, size, x - 1, y, c);
+	fill(tab, size, x, y + 1, c);
+	fill(tab, size, x, y - 1, c);
 }
 
 void	flood_fill(char **tab, t_point size, t_point begin)
 {
-	char	target;
+	char c = tab[begin.y][begin.x];
 
-	target = tab[begin.y][begin.x];
-	if (target == 'F')
+	if (c == 'F')
 		return ;
-	fill(tab, size, begin.x, begin.y, target);
+	fill(tab, size, begin.x, begin.y, c);
 }
 ```
 
 - `tab[y][x]` の順番（行が y）を間違えやすい
-- `target == 'F'` のときは何もしない。塗った場所がまた target に見えて無限に再帰するのを防ぐため
+- `c == 'F'` のときは何もしない。塗った場所がまた `c` に見えて無限に再帰するのを防ぐため
+
+## 解説
+
+**考え方：** 1マス塗ったら、上下左右の4マスに同じことを頼む。「はみ出した」「違う文字だった」ならすぐ戻る。
+
+左上から始めたとき：
+
+```
+1101      FF01      FF01
+0101  →   0F01  →   0F01
+0110      0110      0FF0
+1001      1001      1001
+始め      途中       終わり
+```
+
+右下の `1` は斜めにしか接していないので、塗られない。
+
+**なんで？**
+
+- **関数を2つに分けるのは？** 最初の文字 `c` を覚えておく必要があるから。塗ると `F` に変わって、元の文字が分からなくなる
+- **はみ出しを先に調べるのは？** 先に `tab[y][x]` を見ると、配列の外を読んでしまうから
+- **終わらなくならない？** ならない。塗ったマスは `F` で、`c` と違うのですぐ戻る。だから最初から `F` のときだけは何もしない

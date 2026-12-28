@@ -43,32 +43,59 @@ $>
 ```c
 #include <unistd.h>
 
-int	main(int argc, char **argv)
+int	is_sp(char c)
 {
-	int		k;
-	int		i;
-	char	c;
+	return (c == ' ' || c == '\t');
+}
 
-	if (argc == 1)
-		write(1, "\n", 1);
-	k = 1;
-	while (k < argc)
+void	solve(char *s)
+{
+	int i = 0;
+	char c;
+
+	while (s[i])
 	{
-		i = 0;
-		while (argv[k][i])
-		{
-			c = argv[k][i];
-			if (c >= 'A' && c <= 'Z')
-				c += 32;
-			if (c >= 'a' && c <= 'z' && (i == 0
-					|| argv[k][i - 1] == ' ' || argv[k][i - 1] == '\t'))
-				c -= 32;
-			write(1, &c, 1);
-			i++;
-		}
+		c = s[i];
+		if (c >= 'A' && c <= 'Z')
+			c = c + 32;
+		if (c >= 'a' && c <= 'z' && (i == 0 || is_sp(s[i - 1])))
+			c = c - 32;
+		write(1, &c, 1);
+		i++;
+	}
+}
+
+int	main(int ac, char **av)
+{
+	int i = 1;
+
+	if (ac == 1)
 		write(1, "\n", 1);
-		k++;
+	while (i < ac)
+	{
+		solve(av[i]);
+		write(1, "\n", 1);
+		i++;
 	}
 	return (0);
 }
 ```
+
+## 解説
+
+**考え方：** いったん小文字にする → その文字が単語の**最初**なら大文字に戻す → 出す。
+
+`"heLLo you"` のとき、最初の文字かどうかは**前の文字**で分かる：
+
+| 文字 | 前の文字 | 出す文字 |
+|---|---|---|
+| h | なし（`i == 0`） | `H` |
+| e | h | `e` |
+| y | 空白 | `Y` |
+
+出力は `Hello You`。
+
+**なんで？**
+
+- **`i == 0` を先に見るのは？** 先頭には前の文字がない。`s[-1]` を見ると配列の外になる。`||` は左が正しければ右を見ないので安全
+- **rstr_capitalizer との違いは？** 見るのが「前」か「次」かだけ

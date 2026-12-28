@@ -46,36 +46,62 @@ int	is_sp(char c)
 	return (c == ' ' || c == '\t');
 }
 
-int	main(int argc, char **argv)
+void	put_word(char *s, int i)
 {
-	char	*s;
-	int		i;
-	int		end;
-	int		first;
-
-	if (argc == 2)
+	while (s[i] && !is_sp(s[i]))
 	{
-		s = argv[1];
-		i = 0;
-		while (s[i])
-			i++;
-		first = 1;
-		while (--i >= 0)
+		write(1, &s[i], 1);
+		i++;
+	}
+}
+
+void	solve(char *s)
+{
+	int i = 0;
+	int first = 1;
+
+	while (s[i])
+		i++;
+	i--;
+	while (i >= 0)
+	{
+		if (is_sp(s[i]))
+			i--;
+		else
 		{
-			if (is_sp(s[i]))
-				continue ;
-			end = i;
-			while (i > 0 && !is_sp(s[i - 1]))
-				i--;
 			if (!first)
 				write(1, " ", 1);
-			write(1, &s[i], end - i + 1);
 			first = 0;
+			while (i >= 0 && !is_sp(s[i]))
+				i--;
+			put_word(s, i + 1);
 		}
 	}
+}
+
+int	main(int ac, char **av)
+{
+	if (ac == 2)
+		solve(av[1]);
 	write(1, "\n", 1);
 	return (0);
 }
 ```
 
-後ろから見て、単語の末尾を見つけたらその単語の先頭まで戻り、まとめて write する。
+## 解説
+
+**考え方：** 後ろから見る。単語を見つけたら先頭まで戻り、そこから前向きに出す。
+
+`"ab cd"` のとき：
+
+| i の位置 | すること | ここまでの出力 |
+|---|---|---|
+| `d` | 空白まで戻る → `cd` を出す | `cd` |
+| 空白 | 戻るだけ | `cd` |
+| `b` | 先頭より前まで戻る → 空白と `ab` を出す | `cd ab` |
+
+**なんで？**
+
+- **`put_word(s, i + 1)` の + 1 は？** 戻りすぎて空白（または -1）で止まっているから。1つ右が単語の先頭
+- **条件に `i >= 0` が要るのは？** 最初の単語の前には空白がなく、止まる場所がないから
+- **epur_str との違いは？** 進む向きだけ。`first` で空白を出す所は同じ

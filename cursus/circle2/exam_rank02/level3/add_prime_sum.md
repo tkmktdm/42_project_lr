@@ -40,26 +40,9 @@ $>
 ```c
 #include <unistd.h>
 
-int	ft_atoi(char *s)
-{
-	int	n;
-	int	sign;
-
-	n = 0;
-	sign = 1;
-	if (*s == '-')
-	{
-		sign = -1;
-		s++;
-	}
-	while (*s >= '0' && *s <= '9')
-		n = n * 10 + (*s++ - '0');
-	return (n * sign);
-}
-
 void	put_nbr(int n)
 {
-	char	c;
+	char c;
 
 	if (n >= 10)
 		put_nbr(n / 10);
@@ -67,14 +50,35 @@ void	put_nbr(int n)
 	write(1, &c, 1);
 }
 
+int	ft_atoi(const char *str)
+{
+	int i = 0;
+	int sign = 1;
+	int res = 0;
+
+	while (str[i] == ' ' || (str[i] >= 9 && str[i] <= 13))
+		i++;
+	if (str[i] == '-' || str[i] == '+')
+	{
+		if (str[i] == '-')
+			sign = -1;
+		i++;
+	}
+	while (str[i] >= '0' && str[i] <= '9')
+	{
+		res = res * 10 + (str[i] - '0');
+		i++;
+	}
+	return (res * sign);
+}
+
 int	is_prime(int n)
 {
-	int	i;
+	int i = 2;
 
 	if (n < 2)
 		return (0);
-	i = 2;
-	while (i * i <= n)
+	while (i <= n / i)
 	{
 		if (n % i == 0)
 			return (0);
@@ -83,24 +87,41 @@ int	is_prime(int n)
 	return (1);
 }
 
-int	main(int argc, char **argv)
+int	main(int ac, char **av)
 {
-	int	n;
-	int	sum;
+	int n = 0;
+	int sum = 0;
 
-	sum = 0;
-	if (argc == 2)
+	if (ac == 2)
+		n = ft_atoi(av[1]);
+	while (n > 0)
 	{
-		n = ft_atoi(argv[1]);
-		while (n > 0)
-		{
-			if (is_prime(n))
-				sum += n;
-			n--;
-		}
+		if (is_prime(n))
+			sum = sum + n;
+		n--;
 	}
 	put_nbr(sum);
 	write(1, "\n", 1);
 	return (0);
 }
 ```
+
+## 解説
+
+**考え方：** n から 1 まで1ずつ減らし、素数だけ足す。
+
+`5` のとき：
+
+| n | 素数？ | sum |
+|---|---|---|
+| 5 | はい | 5 |
+| 4 | いいえ（2で割れる） | 5 |
+| 3 | はい | 8 |
+| 2 | はい | 10 |
+| 1 | いいえ | 10 |
+
+**なんで？**
+
+- **`is_prime` は何をしている？** 2 から順に割ってみて、1回でも割り切れたら素数ではない
+- **`i <= n / i` は？** `i * i <= n` と同じ意味。そこまで割れなければ、その先でも割れない。難しければ `i < n` でも答えは同じ（遅くなるだけ）
+- **引数が違うとき 0 が出るのは？** `n` が 0 のままなので while に入らず、`sum` の 0 がそのまま出る

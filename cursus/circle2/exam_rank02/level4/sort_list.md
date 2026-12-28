@@ -59,19 +59,18 @@ typedef struct s_list	t_list;
 
 struct s_list
 {
-	int		data;
-	t_list	*next;
+	int data;
+	t_list *next;
 };
 
 t_list	*sort_list(t_list *lst, int (*cmp)(int, int))
 {
-	t_list	*cur;
-	int		tmp;
+	t_list *cur = lst;
+	int tmp;
 
-	cur = lst;
 	while (cur && cur->next)
 	{
-		if (!cmp(cur->data, cur->next->data))
+		if (cmp(cur->data, cur->next->data) == 0)
 		{
 			tmp = cur->data;
 			cur->data = cur->next->data;
@@ -86,3 +85,30 @@ t_list	*sort_list(t_list *lst, int (*cmp)(int, int))
 ```
 
 ノードはつなぎ替えず、data だけ交換する。交換したら先頭からやり直す（遅いが確実）。
+
+## 解説
+
+**考え方：** sort_int_tab と同じ。隣どうしを見て、逆なら**中身だけ**入れ替えて最初に戻る。
+
+| sort_int_tab | sort_list |
+|---|---|
+| `tab[i]` | `cur->data` |
+| `tab[i + 1]` | `cur->next->data` |
+| `i = 0` | `cur = lst` |
+| `i++` | `cur = cur->next` |
+| `tab[i] > tab[i + 1]` | `cmp(...) == 0` |
+
+`3 → 1 → 2` のとき：
+
+| 今の並び | 見る2つ | すること |
+|---|---|---|
+| 3 1 2 | 3 と 1 | 逆 → 中身を入れ替えて最初へ |
+| 1 3 2 | 1 と 3 | 合っている → 次へ |
+| 1 3 2 | 3 と 2 | 逆 → 中身を入れ替えて最初へ |
+| 1 2 3 | 最後まで | 全部合っている → 終わり |
+
+**なんで？**
+
+- **`cmp` が 0 なら逆？** そう。0 以外が「正しい順番」。strcmp と意味が違うので注意
+- **箱のつなぎを変えないのは？** 中身だけ替えれば、リストの先頭が変わらない。だから最後に `lst` を返すだけで済む
+- **`cur && cur->next` は？** 空のリストと、最後の1個で止まるため。次がないと比べられない

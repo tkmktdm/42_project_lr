@@ -44,27 +44,49 @@ $>
 ```c
 #include <unistd.h>
 
-int	main(int argc, char **argv)
+void	solve(char *s1, char *s2)
 {
-	int	i;
-	int	j;
+	int i = 0;
+	int j = 0;
 
-	if (argc == 3)
+	while (s1[i] && s2[j])
 	{
-		i = 0;
-		j = 0;
-		while (argv[1][i] && argv[2][j])
-		{
-			if (argv[1][i] == argv[2][j])
-				i++;
-			j++;
-		}
-		if (argv[1][i])
-			write(1, "0", 1);
-		else
-			write(1, "1", 1);
+		if (s1[i] == s2[j])
+			i++;
+		j++;
 	}
+	if (s1[i] == '\0')
+		write(1, "1", 1);
+	else
+		write(1, "0", 1);
+}
+
+int	main(int ac, char **av)
+{
+	if (ac == 3)
+		solve(av[1], av[2]);
 	write(1, "\n", 1);
 	return (0);
 }
 ```
+
+## 解説
+
+**考え方：** s2 を1文字ずつ見ていく。s1 の「今探している文字」が見つかったときだけ、s1 を次へ進める。
+
+`s1 = "abc"`、`s2 = "xaybzc"` のとき：
+
+| s2 の文字 | 探している文字 | 結果 |
+|---|---|---|
+| x | a | 違う |
+| a | a | 見つけた → 次は b |
+| y | b | 違う |
+| b | b | 見つけた → 次は c |
+| z | c | 違う |
+| c | c | 見つけた → 全部終わり |
+
+**なんで？**
+
+- **最後に `s1[i] == '\0'` を見るのは？** s1 を最後まで進められたら、全部見つかったということだから
+- **`j++` が if の外にあるのは？** s2 は、見つかっても見つからなくても毎回進むから
+- **wdmatch との違いは？** 判定は同じ。出すものが「s1」か「1 / 0」かの違いだけ

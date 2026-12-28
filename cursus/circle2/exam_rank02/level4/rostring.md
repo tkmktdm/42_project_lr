@@ -51,41 +51,64 @@ int	is_sp(char c)
 	return (c == ' ' || c == '\t');
 }
 
-int	main(int argc, char **argv)
+void	put_word(char *s, int i)
 {
-	char	*s;
-	char	*first;
-	int		flen;
-	int		printed;
-
-	if (argc >= 2)
+	while (s[i] && !is_sp(s[i]))
 	{
-		s = argv[1];
-		while (is_sp(*s))
-			s++;
-		first = s;
-		flen = 0;
-		while (s[flen] && !is_sp(s[flen]))
-			flen++;
-		s += flen;
-		printed = 0;
-		while (*s)
-		{
-			while (is_sp(*s))
-				s++;
-			if (!*s)
-				break ;
-			if (printed)
-				write(1, " ", 1);
-			while (*s && !is_sp(*s))
-				write(1, s++, 1);
-			printed = 1;
-		}
-		if (printed && flen)
-			write(1, " ", 1);
-		write(1, first, flen);
+		write(1, &s[i], 1);
+		i++;
 	}
+}
+
+void	solve(char *s)
+{
+	int i = 0;
+	int start;
+
+	while (is_sp(s[i]))
+		i++;
+	start = i;
+	while (s[i] && !is_sp(s[i]))
+		i++;
+	while (s[i])
+	{
+		if (is_sp(s[i]))
+			i++;
+		else
+		{
+			put_word(s, i);
+			write(1, " ", 1);
+			while (s[i] && !is_sp(s[i]))
+				i++;
+		}
+	}
+	put_word(s, start);
+}
+
+int	main(int ac, char **av)
+{
+	if (ac >= 2)
+		solve(av[1]);
 	write(1, "\n", 1);
 	return (0);
 }
 ```
+
+## 解説
+
+**考え方：** 1個目の単語の場所を覚えて飛ばす → 2個目からを「単語＋空白」で出す → 最後に1個目を出す。
+
+`"abc  def ghi"` のとき：
+
+| すること | ここまでの出力 |
+|---|---|
+| `abc` の場所を `start` に覚えて、飛ばす | （なし） |
+| `def` と空白を出す | `def␣` |
+| `ghi` と空白を出す | `def ghi␣` |
+| 覚えておいた `abc` を出す | `def ghi abc` |
+
+**なんで？**
+
+- **ここだけ空白を「後」に出すのは？** 最後に必ず1個目の単語が来るので、空白が余らないから
+- **単語が1個だけなら？** 途中の while では何も出ず、最後の `put_word` だけが動く。だから正しい
+- **main が `ac >= 2` なのは？** この問題は、引数が何個あっても1つ目だけを処理するから

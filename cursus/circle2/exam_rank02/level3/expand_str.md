@@ -41,29 +41,50 @@ epur_str と同じで、区切りがスペース **3 個**になる。
 ```c
 #include <unistd.h>
 
-int	main(int argc, char **argv)
+int	is_sp(char c)
 {
-	char	*s;
-	int		first;
+	return (c == ' ' || c == '\t');
+}
 
-	if (argc == 2)
+void	solve(char *s)
+{
+	int i = 0;
+	int first = 1;
+
+	while (s[i])
 	{
-		s = argv[1];
-		first = 1;
-		while (*s)
+		if (is_sp(s[i]))
+			i++;
+		else
 		{
-			while (*s == ' ' || *s == '\t')
-				s++;
-			if (!*s)
-				break ;
 			if (!first)
 				write(1, "   ", 3);
-			while (*s && *s != ' ' && *s != '\t')
-				write(1, s++, 1);
 			first = 0;
+			while (s[i] && !is_sp(s[i]))
+			{
+				write(1, &s[i], 1);
+				i++;
+			}
 		}
 	}
+}
+
+int	main(int ac, char **av)
+{
+	if (ac == 2)
+		solve(av[1]);
 	write(1, "\n", 1);
 	return (0);
 }
 ```
+
+## 解説
+
+**考え方：** epur_str とまったく同じ。違うのは次の1行だけ。
+
+| 問題 | 単語の間に出すもの |
+|---|---|
+| epur_str | `write(1, " ", 1);` |
+| expand_str | `write(1, "   ", 3);` |
+
+**気をつける所：** 空白を3個にしたら、最後の数字も `3` にする。`1` のままだと1個しか出ない。

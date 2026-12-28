@@ -40,27 +40,43 @@ start から end までのすべての値（両端を含む）を入れた int �
 
 int	*ft_range(int start, int end)
 {
-	int	len;
-	int	step;
-	int	*tab;
-	int	i;
+	int i = 0;
+	int len = end - start + 1;
+	int *res;
 
-	step = 1;
-	len = end - start + 1;
 	if (start > end)
-	{
-		step = -1;
 		len = start - end + 1;
-	}
-	tab = malloc(sizeof(int) * len);
-	if (!tab)
+	res = malloc(sizeof(int) * len);
+	if (!res)
 		return (NULL);
-	i = 0;
 	while (i < len)
 	{
-		tab[i] = start + i * step;
+		res[i] = start;
+		if (start < end)
+			start++;
+		else
+			start--;
 		i++;
 	}
-	return (tab);
+	return (res);
 }
 ```
+
+## 解説
+
+**考え方：** 個数を数える → その分だけ malloc → `start` を `end` に1ずつ近づけながら入れる。
+
+`(0, -3)` のとき（個数は 0 − (−3) + 1 = 4）：
+
+| i | 入れる値 | そのあとの start |
+|---|---|---|
+| 0 | 0 | -1 |
+| 1 | -1 | -2 |
+| 2 | -2 | -3 |
+| 3 | -3 | 終わり |
+
+**なんで？**
+
+- **`+ 1` は？** 両端を含むから。1〜3 は 3 − 1 = 2 ではなく3個
+- **`sizeof(int) * len` は？** malloc は個数ではなくバイト数を渡すため。int は1個4バイト
+- **`start < end` で分けるのは？** 増やす場合と減らす場合の両方があるから

@@ -43,36 +43,60 @@ $>
 ```c
 #include <unistd.h>
 
-int	is_space(char c)
+int	is_sp(char c)
 {
-	return (c == ' ' || c == '\t' || c == '\0');
+	return (c == ' ' || c == '\t');
 }
 
-int	main(int argc, char **argv)
+void	solve(char *s)
 {
-	int		k;
-	int		i;
-	char	c;
+	int i = 0;
+	char c;
 
-	if (argc == 1)
-		write(1, "\n", 1);
-	k = 1;
-	while (k < argc)
+	while (s[i])
 	{
-		i = 0;
-		while (argv[k][i])
-		{
-			c = argv[k][i];
-			if (c >= 'A' && c <= 'Z')
-				c += 32;
-			if (c >= 'a' && c <= 'z' && is_space(argv[k][i + 1]))
-				c -= 32;
-			write(1, &c, 1);
-			i++;
-		}
+		c = s[i];
+		if (c >= 'A' && c <= 'Z')
+			c = c + 32;
+		if (c >= 'a' && c <= 'z' && (s[i + 1] == '\0' || is_sp(s[i + 1])))
+			c = c - 32;
+		write(1, &c, 1);
+		i++;
+	}
+}
+
+int	main(int ac, char **av)
+{
+	int i = 1;
+
+	if (ac == 1)
 		write(1, "\n", 1);
-		k++;
+	while (i < ac)
+	{
+		solve(av[i]);
+		write(1, "\n", 1);
+		i++;
 	}
 	return (0);
 }
 ```
+
+## 解説
+
+**考え方：** いったん小文字にする → その文字が単語の**最後**なら大文字に戻す → 出す。
+
+`"heLLo you"` のとき、最後の文字かどうかは**次の文字**で分かる：
+
+| 文字 | 次の文字 | 出す文字 |
+|---|---|---|
+| L（2つ目） | o | `l` |
+| o | 空白 | `O` |
+| u | `\0`（終わり） | `U` |
+
+出力は `hellO yoU`。
+
+**なんで？**
+
+- **先に小文字にするのは？** 元が大文字でも小文字でも、同じ扱いにできるから
+- **`s[i + 1] == '\0'` も見るのは？** 文の最後の単語には、後ろに空白がないから
+- **main が while なのは？** 引数が何個でも、全部処理する問題だから。1個ごとに改行を出す
