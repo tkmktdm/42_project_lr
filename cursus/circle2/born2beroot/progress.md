@@ -9,8 +9,8 @@
 | 段階 | 状態 |
 |------|------|
 | 1. Debian のインストール | ○ 12/19 |
-| 2. sudo とユーザー | − **← 次はここ** |
-| 3. SSH と UFW | − |
+| 2. sudo とユーザー | ○ 12/29 |
+| 3. SSH と UFW | − **← 次はここ** |
 | 4. パスワードポリシー | − |
 | 5. monitoring.sh と cron | − |
 | 6. README と署名 | − |
@@ -21,7 +21,7 @@
 
 > 段階 2〜5 は `solutions/01_install.md` の「次にやること」をもとに − とした。VM の中で進めたものがあれば直す。
 
-**次に VM を起動したら**: 段階 2 の先頭から。
+**次に VM を起動したら**: 段階 3 の先頭から。
 
 ---
 
@@ -37,18 +37,18 @@
 - [x] 暗号化 + LVM のパーティション（bonus の構成）
 - [x] ホスト名を `htakumi42` にする
 - [x] デスクトップ環境を入れない
-- [ ] AppArmor が起動時に動いている — 確認: `aa-status`
+- [x] AppArmor が起動時に動いている — 確認: `aa-status`（12/29、[画面](solutions/images/21_aa_status.png)）
 
 ### 2. sudo とユーザー
 
-- [ ] sudo を入れる
-- [ ] `user42` グループを作る
-- [ ] `htakumi` を `sudo` と `user42` に入れる — 確認: `id htakumi`（ログインし直してから）
-- [ ] パスワードの間違いは 3 回まで
-- [ ] 間違えたときに独自のメッセージを出す — 確認: わざと間違える
-- [ ] 入力と出力の両方を `/var/log/sudo/` に記録 — 確認: sudo を使った後にフォルダの中を見る
-- [ ] TTY モードを有効にする
-- [ ] sudo で使えるパスを制限する
+- [x] sudo を入れる（12/29、[画面](solutions/images/22_install_sudo.png)）
+- [x] `user42` グループを作る（12/29）
+- [x] `htakumi` を `sudo` と `user42` に入れる — 確認: `id htakumi`（12/29、[画面](solutions/images/23_groups.png)）
+- [x] パスワードの間違いは 3 回まで（12/29、[画面](solutions/images/26_badpass.png)）
+- [x] 間違えたときに独自のメッセージを出す — 確認: わざと間違える（12/29、[画面](solutions/images/26_badpass.png)）
+- [x] 入力と出力の両方を `/var/log/sudo/` に記録 — 確認: sudo を使った後にフォルダの中を見る（12/29、[画面](solutions/images/26_badpass.png)）
+- [x] TTY モードを有効にする（12/29、[設定](solutions/images/25_sudoers.png)）
+- [x] sudo で使えるパスを制限する（12/29、[設定](solutions/images/25_sudoers.png)）
 
 > sudo の設定は必ず `visudo` で編集する。書き間違えると sudo が使えなくなる。
 
@@ -170,3 +170,6 @@
 | 日付 | やったこと | 詰まったこと・次にやること |
 |------|-----------|---------------------------|
 | 12/19 | Debian 13 をインストールし、手順を `solutions/01_install.md` に残した | 次は sudo |
+| 12/29 | VM にログインし、`aa-status` で AppArmor が動いていることを確認 | 次は sudo |
+| 12/29 | sudo を入れ、`htakumi` を `sudo` と `user42` に追加 | `usermod -aG` のグループはカンマでつなぐ（スペースだと Usage が出る）。次は sudo のルール |
+| 12/29 | sudo のルールを `/etc/sudoers.d/born2beroot` に設定し、メッセージ・3 回制限・記録を確認 | `visudo` の保存名が `.tmp` なのは正常。次は SSH |
